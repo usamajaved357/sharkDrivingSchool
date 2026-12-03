@@ -1,0 +1,103 @@
+# Deploys to Cloudflare on every push to main (and on demand from the Actions tab).
+# 1. Checks the code (typecheck + API tests). Nothing deploys if this fails.
+# 2. API (Worker `shark-api` + D1 migrations): only when apps/api or packages/shared changed.
+# 3. Site (Pages project `shark-driving-school`): when apps/web or packages/shared changed.
+#
+# Needs one repository secret: CLOUDFLARE_API_TOKEN (Settings → Secrets and variables → Actions).
+# The token needs: Account › Cloudflare Pages: Edit, Workers Scripts: Edit, D1: Edit,
+# Account Settings: Read; Zone (sharkdrivingschools.com) › Workers Routes: Edit.
+
+name: Deploy
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-production
+  cancel-in-progress: false
+
+env:
+  CLOUDFLARE_ACCOUNT_ID: ec4a33c179674cc5692b8846813b0288
+  NODE_VERSION: '24'
+
+jobs:
+  changes:
+    runs-on: ubuntu-latest
+    outputs:
+      web: ${{ steps.filter.outputs.web }}
+      api: ${{ steps.filter.outputs.api }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dorny/paths-filter@v3
+        id: filter
+        with:
+          filters: |
+            web:
+              - 'apps/web/**'
+              - 'packages/shared/**'
+              - 'package-lock.json'
+              - '.github/workflows/deploy.yml'
+            api:
+              - 'apps/api/**'
+              - 'packages/shared/**'
+              - 'package-lock.json'
+              - '.github/workflows/deploy.yml'
+
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm test
+
+  deploy-api:
+    needs: [changes, check]
+    if: needs.changes.outputs.api == 'true' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+    defaults:
+      run:
+        working-directory: apps/api
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+      - run: npm ci
+        working-directory: .
+      - name: Apply new database migrations
+        run: npx wrangler d1 migrations apply shark-db --remote
+      - name: Deploy API
+        run: npx wrangler deploy
+
+  deploy-web:
+    needs: [changes, check, deploy-api]
+    # Runs after the API (if it deployed), and still runs when the API had nothing to deploy.
+    if: >-
+      always() &&
+      needs.check.result == 'success' &&
+      needs.deploy-api.result != 'failure' &&
+      (needs.changes.outputs.web == 'true' || github.event_name == 'workflow_dispatch')
+    runs-on: ubuntu-latest
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - name: Deploy site
+        working-directory: apps/web
+        run: npx wrangler pages deploy dist --project-name shark-driving-school --branch main --commit-hash ${{ github.sha }} --commit-dirty=true
