@@ -1,0 +1,30 @@
+---
+/** All the areas we cover, each linking to its own page (/driving-lessons/<area>/). */
+import AreaCards from '@/components/areas/AreaCards.astro';
+import AreaHero from '@/components/areas/AreaHero.astro';
+import AreasCoverage from '@/components/home/AreasCoverage.astro';
+import FinalCta from '@/components/home/FinalCta.astro';
+import { site } from '@/config/site';
+import { areaPages } from '@/data/area-pages';
+import { fromPrice } from '@/data/pricing';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+
+const description = `Driving lessons across ${site.region}: Manchester, Salford, Stockport, Trafford, Bolton, Bury, Oldham and more. From ${fromPrice('single')}/hr with free pick-up.`;
+---
+
+<BaseLayout
+  title={`Driving Lessons Across ${site.region}`}
+  description={description}
+  crumbs={[{ name: 'Areas we cover', path: '/driving-lessons/' }]}
+>
+  <AreaHero
+    crumbs={[{ name: 'Areas we cover' }]}
+    title="Driving lessons across"
+    highlight={site.region}
+    lead={`We pick you up from home, work, college or uni in ${areaPages.length} areas and teach you on the roads you will be tested on.`}
+    watermark="Areas"
+  />
+  <AreaCards areas={areaPages} eyebrow="Areas we cover" title="Find lessons near you" />
+  <AreasCoverage />
+  <FinalCta />
+</BaseLayout>

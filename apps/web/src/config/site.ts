@@ -90,7 +90,7 @@ export const footerNav: { title: string; links: NavLink[] }[] = [
     title: 'Company',
     links: [
       { label: 'Reviews', href: '/#reviews' },
-      { label: 'Areas we cover', href: '/#areas' },
+      { label: 'Areas we cover', href: '/driving-lessons/' },
       { label: 'Become an instructor', href: '/#careers' },
       { label: 'FAQ', href: '/#faq' },
       { label: 'Book a lesson', href: '/book' },

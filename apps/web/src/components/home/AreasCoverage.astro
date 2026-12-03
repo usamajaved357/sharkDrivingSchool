@@ -2,6 +2,7 @@
 /** "Areas we cover": copy, quick benefits and area chips beside the coverage map (./areas/). */
 import Icon from '@/components/ui/Icon.astro';
 import { site } from '@/config/site';
+import { areaHref } from '@/data/area-pages';
 import { areaPerks, areas } from '@/data/areas';
 import CoverageMap from './areas/CoverageMap.astro';
 ---
@@ -31,7 +32,7 @@ import CoverageMap from './areas/CoverageMap.astro';
         {
           areas.map((a) => (
             <li>
-              <a class="chip areas__chip" href="/book">
+              <a class="chip areas__chip" href={areaHref(a)}>
                 <Icon name="map-pin" size={14} strokeWidth={2.4} />
                 {a}
               </a>
@@ -39,7 +40,9 @@ import CoverageMap from './areas/CoverageMap.astro';
           ))
         }
       </ul>
-      <p class="areas__more">Not listed? Most of {site.region} is covered, so check your postcode on the map.</p>
+      <p class="areas__more">
+        Not listed? Most of {site.region} is covered, so check your postcode on the map or <a href="/driving-lessons/">see all areas</a>.
+      </p>
     </div>
 
     <CoverageMap />
@@ -119,6 +122,10 @@ import CoverageMap from './areas/CoverageMap.astro';
     margin: 18px 0 0;
     font-size: 14px;
     color: var(--muted);
+  }
+  .areas__more a {
+    color: var(--blue);
+    font-weight: 700;
   }
   @media (max-width: 1000px) {
     .areas__grid {

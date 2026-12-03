@@ -1,0 +1,186 @@
+---
+/**
+ * The local part of an area page: what learning here is like, what lessons cover,
+ * the postcodes we pick up from and the roads learners get to know (data/area-pages.ts).
+ */
+import Icon from '@/components/ui/Icon.astro';
+import { areaPerks } from '@/data/areas';
+import type { AreaPage } from '@/data/area-pages';
+
+interface Props {
+  area: AreaPage;
+}
+const { area } = Astro.props;
+---
+
+<section class="section al">
+  <div class="wrap al__grid">
+    <div class="reveal">
+      <span class="eyebrow eyebrow--dash">Learning in {area.name}</span>
+      <h2 class="d h-md al__title">Lessons built around {area.name} roads</h2>
+      <p class="lead al__intro">{area.intro}</p>
+
+      <h3 class="al__h">What your lessons will cover</h3>
+      <ul class="al__focus">
+        {
+          area.focus.map((f) => (
+            <li>
+              <span class="al__tick">
+                <Icon name="check" size={16} strokeWidth={2.8} />
+              </span>
+              {f}
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+
+    <aside class="card al__card reveal" style="--reveal-delay:.1s" aria-label={`Lesson pick-up in ${area.name}`}>
+      <h3 class="al__h al__h--first">Postcodes we pick up from</h3>
+      <ul class="al__codes">
+        {area.postcodes.map((p) => <li>{p}</li>)}
+      </ul>
+
+      <h3 class="al__h">Roads you will get to know</h3>
+      <ul class="al__roads">
+        {
+          area.roads.map((r) => (
+            <li>
+              <Icon name="map-pin" size={15} strokeWidth={2.4} />
+              {r}
+            </li>
+          ))
+        }
+      </ul>
+
+      <ul class="al__perks">
+        {
+          areaPerks.map((p) => (
+            <li>
+              <Icon name={p.icon} size={16} />
+              {p.label}
+            </li>
+          ))
+        }
+      </ul>
+      <a class="btn btn--red btn--block" href="/book">Book lessons in {area.name}</a>
+    </aside>
+  </div>
+</section>
+
+<style>
+  .al__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+    gap: clamp(36px, 5vw, 72px);
+    align-items: start;
+  }
+  .al__title {
+    margin-top: 16px;
+  }
+  .al__intro {
+    max-width: 600px;
+  }
+  .al__h {
+    margin: 32px 0 14px;
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .al__h--first {
+    margin-top: 0;
+  }
+  .al__focus {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    gap: 12px;
+  }
+  .al__focus li {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-weight: 700;
+    color: var(--ink);
+  }
+  .al__tick {
+    flex: none;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    background: var(--red-tint);
+    color: var(--red);
+  }
+  .al__card {
+    padding: clamp(26px, 3vw, 36px);
+  }
+  .al__codes {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .al__codes li {
+    min-width: 52px;
+    height: 36px;
+    padding: 0 12px;
+    display: grid;
+    place-items: center;
+    border-radius: var(--r-pill);
+    background: var(--navy);
+    color: var(--white);
+    font-weight: 800;
+    font-size: 14px;
+    letter-spacing: 0.04em;
+  }
+  .al__roads {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    gap: 10px;
+  }
+  .al__roads li {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--ink);
+    font-weight: 600;
+  }
+  .al__roads :global(svg) {
+    flex: none;
+    color: var(--red);
+  }
+  .al__perks {
+    list-style: none;
+    padding: 18px 0 0;
+    margin: 26px 0 24px;
+    border-top: 1px solid var(--line);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 18px;
+  }
+  .al__perks li {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--muted);
+  }
+  .al__perks :global(svg) {
+    color: var(--blue);
+  }
+  @media (max-width: 900px) {
+    .al__grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>

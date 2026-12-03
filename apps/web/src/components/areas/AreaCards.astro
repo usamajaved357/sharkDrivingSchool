@@ -1,0 +1,121 @@
+---
+/**
+ * Grid of links to area pages: every area on /driving-lessons/, or the neighbouring
+ * areas at the bottom of an area page (helps visitors and search engines find them all).
+ */
+import Icon from '@/components/ui/Icon.astro';
+import SectionHeader from '@/components/ui/SectionHeader.astro';
+import { areaHref, type AreaPage } from '@/data/area-pages';
+
+interface Props {
+  areas: AreaPage[];
+  eyebrow: string;
+  title: string;
+  /** Show the "See all areas" link (on area pages). */
+  allLink?: boolean;
+  /** Light grey background (to separate it from the section above). */
+  paper?: boolean;
+}
+const { areas, eyebrow, title, allLink = false, paper = false } = Astro.props;
+---
+
+<section class:list={['section', 'ac', { 'bg-paper': paper }]}>
+  <div class="wrap">
+    <div class="ac__head">
+      <SectionHeader eyebrow={eyebrow} title={title} />
+      {
+        allLink && (
+          <a class="ac__all reveal" href="/driving-lessons/">
+            See all areas <Icon name="arrow-right" size={16} />
+          </a>
+        )
+      }
+    </div>
+    <ul class="ac__grid">
+      {
+        areas.map((a, i) => (
+          <li class="reveal" style={`--reveal-delay:${Math.min(i, 8) * 0.04}s`}>
+            <a class="card ac__card" href={areaHref(a.name)}>
+              <span class="ac__pin">
+                <Icon name="map-pin" size={18} />
+              </span>
+              <span class="ac__text">
+                <span class="ac__name">Driving lessons in {a.name}</span>
+                <span class="ac__codes">{a.postcodes.slice(0, 5).join(' · ')}{a.postcodes.length > 5 ? ' …' : ''}</span>
+              </span>
+              <Icon name="arrow-right" size={18} class="ac__arrow" />
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>
+
+<style>
+  .ac__head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 16px 24px;
+    flex-wrap: wrap;
+  }
+  .ac__all {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 700;
+    color: var(--blue);
+  }
+  .ac__grid {
+    list-style: none;
+    padding: 0;
+    margin: 36px 0 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr));
+    gap: 14px;
+  }
+  .ac__card {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    height: 100%;
+    padding: 18px 20px;
+    color: var(--ink);
+    text-decoration: none;
+  }
+  .ac__pin {
+    flex: none;
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+    display: grid;
+    place-items: center;
+    background: var(--glass-sheen), var(--blue);
+    color: var(--white);
+  }
+  .ac__text {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+    flex: 1;
+  }
+  .ac__name {
+    font-weight: 800;
+    font-size: 16px;
+  }
+  .ac__codes {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--muted);
+  }
+  .ac__card :global(.ac__arrow) {
+    flex: none;
+    color: var(--red);
+    transition: transform 0.2s;
+  }
+  .ac__card:hover :global(.ac__arrow) {
+    transform: translateX(4px);
+  }
+</style>

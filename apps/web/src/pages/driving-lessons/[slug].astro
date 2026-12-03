@@ -1,0 +1,64 @@
+---
+/** One page per area we cover, e.g. /driving-lessons/salford/ (content: data/area-pages.ts). */
+import AreaCards from '@/components/areas/AreaCards.astro';
+import AreaHero from '@/components/areas/AreaHero.astro';
+import AreaLocal from '@/components/areas/AreaLocal.astro';
+import Faq from '@/components/home/Faq.astro';
+import FinalCta from '@/components/home/FinalCta.astro';
+import PricingPreview from '@/components/home/PricingPreview.astro';
+import Reviews from '@/components/home/Reviews.astro';
+import { site } from '@/config/site';
+import { areaBySlug, areaFaqs, areaHref, areaPages, type AreaPage } from '@/data/area-pages';
+import { fromPrice } from '@/data/pricing';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+
+export function getStaticPaths() {
+  return areaPages.map((area) => ({ params: { slug: area.slug }, props: { area } }));
+}
+
+interface Props {
+  area: AreaPage;
+}
+const { area } = Astro.props;
+const nearby = area.nearby.map(areaBySlug).filter((a): a is AreaPage => Boolean(a));
+const faqs = areaFaqs(area, { single: fromPrice('single'), block: fromPrice('block-10') }, site.region);
+const codes = area.postcodes.slice(0, 3).join(', ');
+
+// ~155 characters: what Google shows under the title.
+const description = `Driving lessons in ${area.name} (${codes}) from ${fromPrice('single')}/hr. Manual & automatic, DVSA-approved instructors and free pick-up. Call ${site.phone.display}.`;
+
+// Tells search engines this page is about driving lessons in this area.
+const serviceLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  name: `Driving lessons in ${area.name}`,
+  serviceType: 'Driving lessons',
+  url: new URL(areaHref(area.name), site.url).href,
+  provider: { '@id': `${site.url}/#business` },
+  areaServed: { '@type': 'Place', name: `${area.name}, ${site.region}` },
+};
+---
+
+<BaseLayout
+  title={`Driving Lessons in ${area.name}`}
+  description={description}
+  crumbs={[
+    { name: 'Areas we cover', path: '/driving-lessons/' },
+    { name: area.name, path: areaHref(area.name) },
+  ]}
+>
+  <AreaHero
+    crumbs={[{ name: 'Areas', href: '/driving-lessons/' }, { name: area.name }]}
+    title="Driving lessons in"
+    highlight={area.name}
+    lead={`Manual and automatic lessons in ${area.name} ${area.tagline}. Patient DVSA-approved instructors pick you up from your door.`}
+    watermark={area.name}
+  />
+  <AreaLocal area={area} />
+  <PricingPreview />
+  <Reviews />
+  <Faq items={faqs} title={`Lessons in ${area.name}: your questions`} />
+  <AreaCards areas={nearby} eyebrow="Nearby" title="We also cover" allLink paper />
+  <FinalCta />
+  <script type="application/ld+json" set:html={JSON.stringify(serviceLd)} />
+</BaseLayout>
