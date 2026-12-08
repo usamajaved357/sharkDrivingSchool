@@ -32,7 +32,7 @@ export type InterestId = (typeof INTEREST_IDS)[number];
 /** Human-readable labels, used by the enquiry form, emails and WhatsApp messages. */
 export const TRANSMISSION_LABELS: Record<Transmission, string> = { manual: 'Manual', automatic: 'Automatic' };
 export const LESSON_TYPE_LABELS: Record<LessonTypeId, string> = {
-  single: 'Single lesson',
+  single: '2-hour lesson',
   'block-10': '10-hour block',
   intensive: 'Intensive course',
   'pass-plus': 'Pass Plus',

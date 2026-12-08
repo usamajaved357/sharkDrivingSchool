@@ -9,7 +9,7 @@ import PricingPreview from '@/components/home/PricingPreview.astro';
 import Reviews from '@/components/home/Reviews.astro';
 import { site } from '@/config/site';
 import { areaBySlug, areaFaqs, areaHref, areaPages, type AreaPage } from '@/data/area-pages';
-import { fromPrice } from '@/data/pricing';
+import { fromHourly, fromPrice } from '@/data/pricing';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 
 export function getStaticPaths() {
@@ -25,7 +25,7 @@ const faqs = areaFaqs(area, { single: fromPrice('single'), block: fromPrice('blo
 const codes = area.postcodes.slice(0, 3).join(', ');
 
 // ~155 characters: what Google shows under the title.
-const description = `Driving lessons in ${area.name} (${codes}) from ${fromPrice('single')}/hr. Manual & automatic, DVSA-approved instructors and free pick-up. Call ${site.phone.display}.`;
+const description = `Driving lessons in ${area.name} (${codes}) from ${fromHourly()}/hr. Manual & automatic, DVSA-approved instructors and free pick-up. Call ${site.phone.display}.`;
 
 // Tells search engines this page is about driving lessons in this area.
 const serviceLd = {

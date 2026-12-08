@@ -231,7 +231,7 @@ export const lessonPages: LessonPage[] = [
       'Free pick-up from home or work',
       'Motorways, parking and roundabouts',
     ],
-    prices: [{ category: 'extras', names: ['Refresher lesson', '5-hour refresher course', '10-hour refresher course'] }],
+    prices: [{ category: 'extras', names: ['Refresher lesson', '6-hour refresher course', '10-hour refresher course'] }],
     bookHref: '/book',
     faqs: [
       {
@@ -240,7 +240,7 @@ export const lessonPages: LessonPage[] = [
       },
       {
         q: 'How many refresher lessons will I need?',
-        a: 'It depends on how long you have been off the road. Our 5-hour and 10-hour courses suit most drivers, and we will suggest a plan after your first lesson.',
+        a: 'It depends on how long you have been off the road. Our 6-hour and 10-hour courses suit most drivers, and we will suggest a plan after your first lesson.',
       },
       {
         q: 'Can you help with motorway driving?',

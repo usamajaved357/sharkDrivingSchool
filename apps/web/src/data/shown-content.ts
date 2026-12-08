@@ -11,7 +11,7 @@
 import { mainNav, site, footerNav, type NavLink } from '@/config/site';
 import { areas } from './areas';
 import { features, latestPass, stats, type LatestPass, type Stat } from './home';
-import { fromPrice } from './pricing';
+import { fromHourly } from './pricing';
 import { previewLatestPass, previewStats } from './preview-data';
 import { reviews, type Review } from './reviews';
 
@@ -34,7 +34,7 @@ export const shownRating: { rating: string; count: string } | null =
 /** Facts that are already true, used while the real stats are placeholders. */
 const factStats: Stat[] = [
   { value: `${areas.length}+`, label: 'Areas across Greater Manchester', tone: 'blue' },
-  { value: fromPrice('single'), label: 'Lessons from, per hour', tone: 'blue' },
+  { value: fromHourly(), label: 'Lessons from, per hour', tone: 'blue' },
   shownRating
     ? { value: `${shownRating.rating}★`, label: `From ${shownRating.count} Google reviews`, tone: 'blue', live: 'google' }
     : { value: 'DVSA', label: 'Approved instructors', tone: 'blue' },

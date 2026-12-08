@@ -43,6 +43,7 @@ export const termsAndConditions: LegalDoc = {
         {
           type: 'ul',
           items: [
+            'All lessons are 2 hours long. Hours in a block booking or course are taken as 2-hour lessons.',
             'Start and finish times are agreed in advance and are fixed. If you are late, the lesson is not extended and still finishes at the agreed time, so the next learner is not affected.',
             'If your instructor is late, you will get the full lesson time or a refund for the time missed.',
             'Your instructor provides a roadworthy, insured car fitted with dual controls.',

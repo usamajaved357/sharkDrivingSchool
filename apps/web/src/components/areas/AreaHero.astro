@@ -7,7 +7,7 @@ import Icon from '@/components/ui/Icon.astro';
 import type { IconName } from '@/components/ui/icons';
 import { site, telHref } from '@/config/site';
 import { shownRating } from '@/data/shown-content';
-import { fromPrice } from '@/data/pricing';
+import { fromHourly } from '@/data/pricing';
 
 interface Props {
   /** Breadcrumb after "Home"; the last item is the current page (not a link). */
@@ -26,7 +26,7 @@ interface Props {
 const { crumbs, title, highlight, lead, watermark, bookHref = '/book' } = Astro.props;
 
 const facts: { icon: IconName; text: string }[] = Astro.props.facts ?? [
-  { icon: 'gauge', text: `From ${fromPrice('single')}/hr` },
+  { icon: 'gauge', text: `From ${fromHourly()}/hr` },
   { icon: 'gears', text: 'Manual & automatic' },
   { icon: 'map-pin', text: 'Free pick-up' },
   ...(shownRating ? [{ icon: 'star' as const, text: `${shownRating.rating}★ on Google` }] : []),

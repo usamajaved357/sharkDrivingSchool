@@ -6,10 +6,10 @@ import AreasCoverage from '@/components/home/AreasCoverage.astro';
 import FinalCta from '@/components/home/FinalCta.astro';
 import { site } from '@/config/site';
 import { areaPages } from '@/data/area-pages';
-import { fromPrice } from '@/data/pricing';
+import { fromHourly } from '@/data/pricing';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 
-const description = `Driving lessons across ${site.region}: Manchester, Salford, Stockport, Trafford, Bolton, Bury, Oldham and more. From ${fromPrice('single')}/hr with free pick-up.`;
+const description = `Driving lessons across ${site.region}: Manchester, Salford, Stockport, Trafford, Bolton, Bury, Oldham and more. From ${fromHourly()}/hr with free pick-up.`;
 ---
 
 <BaseLayout

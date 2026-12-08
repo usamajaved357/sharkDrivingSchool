@@ -6,10 +6,10 @@ import PricingPreview from '@/components/home/PricingPreview.astro';
 import LessonCards from '@/components/lessons/LessonCards.astro';
 import { site } from '@/config/site';
 import { lessonPages } from '@/data/lesson-pages';
-import { fromPrice } from '@/data/pricing';
+import { fromHourly } from '@/data/pricing';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 
-const description = `Driving lessons and courses in ${site.city}: automatic, manual, intensive, Pass Plus and refresher. From ${fromPrice('single')}/hr with free pick-up. Call ${site.phone.display}.`;
+const description = `Driving lessons and courses in ${site.city}: automatic, manual, intensive, Pass Plus and refresher. From ${fromHourly()}/hr with free pick-up. Call ${site.phone.display}.`;
 ---
 
 <BaseLayout title={`Driving Lessons & Courses in ${site.city}`} description={description} crumbs={[{ name: 'Lessons', path: '/lessons/' }]}>

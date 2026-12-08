@@ -197,7 +197,7 @@ export function areaFaqs(a: AreaPage, price: { single: string; block: string }, 
   return [
     {
       q: `How much are driving lessons in ${a.name}?`,
-      a: `Single lessons start from ${price.single} an hour, and a 10-hour block costs ${price.block}. Manual and automatic lessons are the same price, with no extra charge for picking you up in ${a.name}.`,
+      a: `Every lesson is 2 hours. A pay-as-you-go lesson costs ${price.single}, and a 10-hour block costs ${price.block}. Manual and automatic lessons are the same price, with no extra charge for picking you up in ${a.name}.`,
     },
     {
       q: `Do you pick up from my address in ${a.name}?`,
