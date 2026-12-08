@@ -23,8 +23,8 @@ export const site = {
   googleRating: '5.0',
   googleReviewCount: '18',
   google: BUSINESS.google,
-  /** Notice needed to cancel or move a lesson without charge (shown on the booking page and in the terms). */
-  cancellationHours: '48',
+  /** Notice needed to cancel or move a lesson without charge (shown in the terms). */
+  cancellationHours: '24',
 } as const;
 
 /** One-line address in standard UK style (no comma before the postcode): "9 Havers Road, Manchester M18 8UN". */
@@ -43,7 +43,7 @@ export const legal = {
   address: addressLine,
   /** ICO data-protection registration number (ico.org.uk). */
   icoNumber: '',
-  lastUpdated: '19 November 2026',
+  lastUpdated: '8 December 2026',
   /** How long block and course hours stay valid after purchase. */
   blockValidityMonths: 12,
 } as const;
@@ -79,11 +79,11 @@ export const footerNav: { title: string; links: NavLink[] }[] = [
   {
     title: 'Courses',
     links: [
-      { label: 'Beginner lessons', href: '/prices' },
-      { label: 'Intensive courses', href: '/prices#intensive' },
-      { label: 'Automatic lessons', href: '/prices' },
-      { label: 'Refresher lessons', href: '/prices#extras' },
-      { label: 'Pass Plus', href: '/prices#extras' },
+      { label: 'Automatic lessons', href: '/lessons/automatic/' },
+      { label: 'Manual lessons', href: '/lessons/manual/' },
+      { label: 'Intensive courses', href: '/lessons/intensive-courses/' },
+      { label: 'Refresher lessons', href: '/lessons/refresher/' },
+      { label: 'Pass Plus', href: '/lessons/pass-plus/' },
     ],
   },
   {

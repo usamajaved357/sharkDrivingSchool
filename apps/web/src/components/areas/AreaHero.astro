@@ -1,6 +1,6 @@
 ---
 /**
- * Navy hero for the area pages (/driving-lessons/ and /driving-lessons/<area>/):
+ * Navy hero for the area and lesson pages (/driving-lessons/…, /lessons/…):
  * breadcrumb, heading, short intro, quick facts and the two main actions.
  */
 import Icon from '@/components/ui/Icon.astro';
@@ -18,10 +18,14 @@ interface Props {
   lead: string;
   /** Large outlined word behind the heading. */
   watermark: string;
+  /** Quick facts under the intro (default: price, gearboxes, pick-up and rating). */
+  facts?: { icon: IconName; text: string }[];
+  /** "Book" button link (query params preselect the booking wizard). */
+  bookHref?: string;
 }
-const { crumbs, title, highlight, lead, watermark } = Astro.props;
+const { crumbs, title, highlight, lead, watermark, bookHref = '/book' } = Astro.props;
 
-const facts: { icon: IconName; text: string }[] = [
+const facts: { icon: IconName; text: string }[] = Astro.props.facts ?? [
   { icon: 'gauge', text: `From ${fromPrice('single')}/hr` },
   { icon: 'gears', text: 'Manual & automatic' },
   { icon: 'map-pin', text: 'Free pick-up' },
@@ -56,7 +60,7 @@ const facts: { icon: IconName; text: string }[] = [
       }
     </ul>
     <div class="rise dl4 ah__actions">
-      <a class="btn btn--red" href="/book">Book a lesson</a>
+      <a class="btn btn--red" href={bookHref}>Book a lesson</a>
       <a class="btn btn--ghost" href={telHref}>
         <Icon name="phone" size={18} />
         Call {site.phone.display}

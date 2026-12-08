@@ -1,0 +1,148 @@
+---
+/** What a lesson type is, who it suits and what is included (data/lesson-pages.ts). */
+import Icon from '@/components/ui/Icon.astro';
+import type { LessonPage } from '@/data/lesson-pages';
+
+interface Props {
+  page: LessonPage;
+}
+const { page } = Astro.props;
+---
+
+<section class="section ld">
+  <div class="wrap ld__grid">
+    <div class="reveal">
+      <span class="eyebrow eyebrow--dash">{page.name}</span>
+      <h2 class="d h-md ld__title">Is this right for you?</h2>
+      <p class="lead ld__intro">{page.intro}</p>
+
+      <h3 class="ld__h">Best for</h3>
+      <ul class="ld__list">
+        {
+          page.forWho.map((f) => (
+            <li>
+              <span class="ld__tick">
+                <Icon name="check" size={16} strokeWidth={2.8} />
+              </span>
+              {f}
+            </li>
+          ))
+        }
+      </ul>
+      {page.note && <p class="ld__note">{page.note}</p>}
+    </div>
+
+    <aside class="card ld__card reveal" style="--reveal-delay:.1s" aria-label={`What is included in ${page.name.toLowerCase()}`}>
+      <span class="ld__icon">
+        <Icon name={page.icon} size={24} />
+      </span>
+      <h3 class="ld__h ld__h--first">What's included</h3>
+      <ul class="ld__included">
+        {
+          page.included.map((i) => (
+            <li>
+              <Icon name="shield-check" size={18} />
+              {i}
+            </li>
+          ))
+        }
+      </ul>
+      <a class="btn btn--red btn--block" href={page.bookHref}>Book {page.name.toLowerCase()}</a>
+    </aside>
+  </div>
+</section>
+
+<style>
+  .ld__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+    gap: clamp(36px, 5vw, 72px);
+    align-items: start;
+  }
+  .ld__title {
+    margin-top: 16px;
+  }
+  .ld__intro {
+    max-width: 600px;
+  }
+  .ld__h {
+    margin: 32px 0 14px;
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .ld__h--first {
+    margin-top: 18px;
+  }
+  .ld__list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    gap: 12px;
+  }
+  .ld__list li {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-weight: 700;
+    color: var(--ink);
+  }
+  .ld__tick {
+    flex: none;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    background: var(--red-tint);
+    color: var(--red);
+  }
+  .ld__note {
+    margin: 28px 0 0;
+    padding: 14px 18px;
+    border-left: 4px solid var(--blue);
+    border-radius: 0 12px 12px 0;
+    background: var(--paper);
+    font-weight: 600;
+    color: var(--ink);
+    max-width: 600px;
+  }
+  .ld__card {
+    padding: clamp(26px, 3vw, 36px);
+  }
+  .ld__icon {
+    width: 52px;
+    height: 52px;
+    border-radius: 16px;
+    display: grid;
+    place-items: center;
+    background: var(--glass-sheen), var(--navy);
+    color: var(--white);
+  }
+  .ld__included {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 26px;
+    display: grid;
+    gap: 12px;
+  }
+  .ld__included li {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 600;
+    color: var(--ink);
+  }
+  .ld__included :global(svg) {
+    flex: none;
+    color: var(--blue);
+  }
+  @media (max-width: 900px) {
+    .ld__grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>

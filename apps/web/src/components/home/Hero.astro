@@ -18,7 +18,9 @@ import QuickBookingCard from './QuickBookingCard.astro';
         New learners across {site.region}
       </div>
 
+      <!-- The small kicker keeps the search phrase in the page's main heading. -->
       <h1 class="d rise dl1 h-xl hero__title">
+        <span class="hero__kicker">Driving school in {site.city}</span>
         Drive fearless.<br />Pass with <span class="hero__bite"
           >bite.<svg viewBox="0 0 300 20" preserveAspectRatio="none" aria-hidden="true"
             ><path d="M2 14 Q 75 2 150 10 T 298 6" fill="none" stroke="#4C8DFF" stroke-width="5" stroke-linecap="round"
@@ -118,6 +120,17 @@ import QuickBookingCard from './QuickBookingCard.astro';
     margin-top: 24px;
     font-size: clamp(44px, 4.6vw, 70px);
     line-height: 0.98;
+  }
+  .hero__kicker {
+    display: block;
+    margin-bottom: 14px;
+    font-family: var(--font-body);
+    font-size: clamp(15px, 1.3vw, 18px);
+    font-weight: 800;
+    line-height: 1.2;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--sky);
   }
   .hero__bite {
     color: var(--red);

@@ -45,6 +45,10 @@ export const privacyPolicy: LegalDoc = {
         },
         {
           type: 'p',
+          text: '**Health and driving restrictions.** Our terms ask you to tell us about any medical condition, legal restriction or eyesight issue that could affect safe driving. We use this only to keep your lessons safe, and share it only with your instructor.',
+        },
+        {
+          type: 'p',
           text: '**When you visit the website**, our hosting provider processes technical information such as your IP address and browser type to deliver the site and protect it from abuse. We do not use analytics or advertising trackers.',
         },
       ],
@@ -60,6 +64,8 @@ export const privacyPolicy: LegalDoc = {
             ['Arrange, confirm and deliver your lessons, and send booking confirmations and reminders', 'Contract: we need it to provide the lessons you asked for'],
             ['Reply to your questions before you book', 'Steps taken at your request before entering a contract'],
             ['Track your progress and plan your lessons', 'Contract'],
+            ['Keep lessons safe using health or driving-restriction details you tell us about', 'Your explicit consent, which you can withdraw at any time (we may then be unable to continue lessons safely)'],
+            ['Deal with fines or penalties caused during a lesson (for example, naming the driver to the issuing authority)', 'Legal obligation and legitimate interests in dealing with penalties correctly'],
             ['Keep financial and business records', 'Legal obligation (for example HMRC record-keeping rules)'],
             ['Keep the website secure and prevent misuse', 'Legitimate interests in running a safe, working website'],
             ['Send news or offers (only if you ask us to)', 'Consent, which you can withdraw at any time'],
@@ -83,6 +89,7 @@ export const privacyPolicy: LegalDoc = {
             '**Unsplash**, which serves some of the photos on this site and receives your IP address when they load',
             '**WhatsApp (Meta)**, if you choose to message us on WhatsApp',
             '**the DVSA**, if you ask us to book or manage a driving test for you',
+            '**councils and other authorities that issue bus-lane or traffic penalties**, if a penalty is caused during your lesson',
             'the police, courts or other authorities, if the law requires it',
           ],
         },

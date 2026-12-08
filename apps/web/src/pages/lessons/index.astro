@@ -1,0 +1,26 @@
+---
+/** All lesson types, each linking to its own page (/lessons/<type>/). */
+import AreaHero from '@/components/areas/AreaHero.astro';
+import FinalCta from '@/components/home/FinalCta.astro';
+import PricingPreview from '@/components/home/PricingPreview.astro';
+import LessonCards from '@/components/lessons/LessonCards.astro';
+import { site } from '@/config/site';
+import { lessonPages } from '@/data/lesson-pages';
+import { fromPrice } from '@/data/pricing';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+
+const description = `Driving lessons and courses in ${site.city}: automatic, manual, intensive, Pass Plus and refresher. From ${fromPrice('single')}/hr with free pick-up. Call ${site.phone.display}.`;
+---
+
+<BaseLayout title={`Driving Lessons & Courses in ${site.city}`} description={description} crumbs={[{ name: 'Lessons', path: '/lessons/' }]}>
+  <AreaHero
+    crumbs={[{ name: 'Lessons' }]}
+    title="Driving lessons and courses in"
+    highlight={site.city}
+    lead="Automatic or manual, weekly or intensive, learning from scratch or getting back on the road. Pick the lessons that fit you."
+    watermark="Lessons"
+  />
+  <LessonCards pages={lessonPages} eyebrow="Our lessons" title="Find the right lessons for you" />
+  <PricingPreview />
+  <FinalCta />
+</BaseLayout>

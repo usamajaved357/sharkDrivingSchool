@@ -1,0 +1,76 @@
+---
+/** One page per lesson type, e.g. /lessons/automatic/ (content: data/lesson-pages.ts). */
+import AreaCards from '@/components/areas/AreaCards.astro';
+import AreaHero from '@/components/areas/AreaHero.astro';
+import Faq from '@/components/home/Faq.astro';
+import FinalCta from '@/components/home/FinalCta.astro';
+import Reviews from '@/components/home/Reviews.astro';
+import LessonCards from '@/components/lessons/LessonCards.astro';
+import LessonDetail from '@/components/lessons/LessonDetail.astro';
+import LessonPrices from '@/components/lessons/LessonPrices.astro';
+import type { IconName } from '@/components/ui/icons';
+import { site } from '@/config/site';
+import { areaPages } from '@/data/area-pages';
+import { lessonHref, lessonPages, lessonPriceRows, priceFor, type LessonPage } from '@/data/lesson-pages';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+
+export function getStaticPaths() {
+  return lessonPages.map((page) => ({ params: { slug: page.slug }, props: { page } }));
+}
+
+interface Props {
+  page: LessonPage;
+}
+const { page } = Astro.props;
+const others = lessonPages.filter((p) => p.slug !== page.slug);
+const firstRow = lessonPriceRows(page)[0];
+const from = firstRow ? priceFor(firstRow.price, page.gearbox) : '';
+const fromText = firstRow ? `From ${from}` : '';
+
+const facts: { icon: IconName; text: string }[] = [
+  ...(firstRow ? [{ icon: 'gauge' as const, text: `${fromText} · ${firstRow.hours}` }] : []),
+  { icon: 'shield-check', text: 'DVSA-approved instructors' },
+  { icon: 'map-pin', text: 'Free pick-up' },
+];
+
+// ~155 characters: what Google shows under the title.
+const description = `${page.metaTitle}. ${page.short} ${fromText ? `${fromText}. ` : ''}DVSA-approved instructors and free pick-up. Call ${site.phone.display}.`;
+
+// Tells search engines what this page offers and where.
+const serviceLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  name: page.metaTitle,
+  serviceType: page.name,
+  url: new URL(lessonHref(page.slug), site.url).href,
+  provider: { '@id': `${site.url}/#business` },
+  areaServed: { '@type': 'Place', name: site.region },
+};
+---
+
+<BaseLayout
+  title={page.metaTitle}
+  description={description}
+  crumbs={[
+    { name: 'Lessons', path: '/lessons/' },
+    { name: page.name, path: lessonHref(page.slug) },
+  ]}
+>
+  <AreaHero
+    crumbs={[{ name: 'Lessons', href: '/lessons/' }, { name: page.name }]}
+    title={page.heading}
+    highlight={site.city}
+    lead={page.lead}
+    watermark={page.name.split(' ')[0] ?? page.name}
+    facts={facts}
+    bookHref={page.bookHref}
+  />
+  <LessonDetail page={page} />
+  <LessonPrices page={page} />
+  <Reviews />
+  <Faq items={page.faqs} title={`${page.name}: your questions`} />
+  <LessonCards pages={others} eyebrow="Other lessons" title="Not quite right? Try these" paper />
+  <AreaCards areas={areaPages.slice(0, 6)} eyebrow="Areas" title={`${page.name} near you`} allLink />
+  <FinalCta />
+  <script type="application/ld+json" set:html={JSON.stringify(serviceLd)} />
+</BaseLayout>

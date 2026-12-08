@@ -1,0 +1,113 @@
+---
+/** Price list for one lesson type: the matching rows from the prices page (data/pricing.ts). */
+import SectionHeader from '@/components/ui/SectionHeader.astro';
+import { site, telHref } from '@/config/site';
+import { lessonPriceRows, priceFor, type LessonPage } from '@/data/lesson-pages';
+
+interface Props {
+  page: LessonPage;
+}
+const { page } = Astro.props;
+const rows = lessonPriceRows(page);
+---
+
+<section class="bg-paper section lp">
+  <div class="wrap">
+    <SectionHeader eyebrow="Prices" title={`${page.name}: prices`} />
+    <ul class="lp__rows">
+      {
+        rows.map((r, i) => (
+          <li class:list={['card', 'lp__row', 'reveal', { 'lp__row--best': r.best }]} style={`--reveal-delay:${Math.min(i, 6) * 0.04}s`}>
+            <div class="lp__main">
+              <h3 class="lp__name">
+                {r.name}
+                {r.best && <span class="badge lp__best">BEST VALUE</span>}
+              </h3>
+              {/* Pay-as-you-go descriptions already say how long the lesson is. */}
+              <p class="lp__desc">{r.per === 'per lesson' ? r.desc : `${r.desc} · ${r.hours}`}</p>
+            </div>
+            <div class="lp__price-box">
+              <span class="d lp__price">{priceFor(r.price, page.gearbox)}</span>
+              <span class="lp__per">{priceFor(r.per, page.gearbox)}</span>
+            </div>
+          </li>
+        ))
+      }
+    </ul>
+    <p class="lp__note">
+      Prices are for {site.region}. <a href="/prices">See all prices</a> or call <a href={telHref}>{site.phone.display}</a>.
+    </p>
+  </div>
+</section>
+
+<style>
+  .lp__rows {
+    list-style: none;
+    padding: 0;
+    margin: 36px 0 0;
+    display: grid;
+    gap: 12px;
+  }
+  .lp__row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px 24px;
+    padding: 18px 24px;
+  }
+  .lp__row--best {
+    outline: 2px solid var(--red);
+  }
+  .lp__main {
+    min-width: 0;
+  }
+  .lp__name {
+    margin: 0;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 10px;
+    font-size: 17px;
+    font-weight: 800;
+    color: var(--ink);
+  }
+  .lp__best {
+    font-size: 11px;
+  }
+  .lp__desc {
+    margin: 4px 0 0;
+    font-size: 14px;
+    color: var(--muted);
+  }
+  .lp__price-box {
+    flex: none;
+    text-align: right;
+  }
+  .lp__price {
+    display: block;
+    font-size: 28px;
+    color: var(--ink);
+  }
+  .lp__per {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--muted);
+  }
+  .lp__note {
+    margin: 24px 0 0;
+    font-size: 14px;
+    color: var(--muted);
+  }
+  .lp__note a {
+    font-weight: 700;
+    color: var(--blue);
+  }
+  @media (max-width: 520px) {
+    .lp__row {
+      padding: 16px 18px;
+    }
+    .lp__price {
+      font-size: 24px;
+    }
+  }
+</style>

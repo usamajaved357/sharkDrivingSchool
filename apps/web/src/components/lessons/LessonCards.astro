@@ -1,0 +1,92 @@
+---
+/** Grid of links to lesson-type pages: all of them on /lessons/, the others at the bottom of a lesson page. */
+import Icon from '@/components/ui/Icon.astro';
+import SectionHeader from '@/components/ui/SectionHeader.astro';
+import { lessonHref, type LessonPage } from '@/data/lesson-pages';
+
+interface Props {
+  pages: LessonPage[];
+  eyebrow: string;
+  title: string;
+  /** Light grey background (to separate it from the section above). */
+  paper?: boolean;
+}
+const { pages, eyebrow, title, paper = false } = Astro.props;
+---
+
+<section class:list={['section', 'lc', { 'bg-paper': paper }]}>
+  <div class="wrap">
+    <SectionHeader eyebrow={eyebrow} title={title} />
+    <ul class="lc__grid">
+      {
+        pages.map((p, i) => (
+          <li class="reveal" style={`--reveal-delay:${Math.min(i, 6) * 0.05}s`}>
+            <a class="card lc__card" href={lessonHref(p.slug)}>
+              <span class="lc__icon">
+                <Icon name={p.icon} size={22} />
+              </span>
+              <span class="lc__name">{p.name}</span>
+              <span class="lc__text">{p.short}</span>
+              <span class="lc__more">
+                Find out more <Icon name="arrow-right" size={16} />
+              </span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>
+
+<style>
+  .lc__grid {
+    list-style: none;
+    padding: 0;
+    margin: 36px 0 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr));
+    gap: 16px;
+  }
+  .lc__card {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    height: 100%;
+    padding: 24px;
+    color: var(--ink);
+    text-decoration: none;
+  }
+  .lc__icon {
+    width: 46px;
+    height: 46px;
+    border-radius: 14px;
+    display: grid;
+    place-items: center;
+    background: var(--glass-sheen), var(--blue);
+    color: var(--white);
+  }
+  .lc__name {
+    margin-top: 6px;
+    font-size: 18px;
+    font-weight: 800;
+  }
+  .lc__text {
+    color: var(--muted);
+    font-size: 15px;
+  }
+  .lc__more {
+    margin-top: auto;
+    padding-top: 6px;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 700;
+    color: var(--red);
+  }
+  .lc__more :global(svg) {
+    transition: transform 0.2s;
+  }
+  .lc__card:hover .lc__more :global(svg) {
+    transform: translateX(4px);
+  }
+</style>
