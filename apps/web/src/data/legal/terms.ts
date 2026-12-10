@@ -58,7 +58,7 @@ export const termsAndConditions: LegalDoc = {
         {
           type: 'ul',
           items: [
-            'Our current prices are shown on our [prices page](/prices). Prices for manual and automatic lessons may differ.',
+            'Our current prices are shown on our [prices page](/prices/). Prices for manual and automatic lessons may differ.',
             'You can pay by cash or card. Payment is due in full before the lesson starts. If we have not received payment, the lesson will not go ahead.',
             'Block bookings and courses are paid in full before the first lesson. For intensive courses we may take a deposit, with the balance due before the course starts.',
             'We may change our prices from time to time, but never for lessons you have already paid for.',
@@ -174,7 +174,7 @@ export const termsAndConditions: LegalDoc = {
       blocks: [
         {
           type: 'p',
-          text: 'We use your personal information to run your lessons and for related business purposes, in line with UK data-protection law. Our [privacy policy](/privacy) explains how.',
+          text: 'We use your personal information to run your lessons and for related business purposes, in line with UK data-protection law. Our [privacy policy](/privacy/) explains how.',
         },
       ],
     },

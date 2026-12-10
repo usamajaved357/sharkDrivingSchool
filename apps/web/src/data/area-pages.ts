@@ -127,7 +127,7 @@ const details: Record<AreaName, Entry> = {
     focus: ['Busy main roads between towns', 'Hills and tight residential streets', 'Roundabouts near the M60 and M67'],
     postcodes: ['M34', 'M43', 'OL6', 'OL7', 'SK14', 'SK15', 'SK16'],
     roads: ['A57 Hyde Road', 'M60 and M67 junctions', 'A635', 'Ashton-under-Lyne and Denton'],
-    nearby: ['stockport', 'oldham', 'manchester-city-centre'],
+    nearby: ['denton', 'stockport', 'oldham', 'manchester-city-centre'],
   },
   Didsbury: {
     tagline: 'including West and East Didsbury and Withington',
@@ -172,7 +172,7 @@ const details: Record<AreaName, Entry> = {
     focus: ['Busy main roads with buses and shops', 'Narrow streets with parked cars', 'Junctions and pedestrian crossings'],
     postcodes: ['M19'],
     roads: ['A6 Stockport Road', 'Burnage Lane', 'M60 junctions', 'Longsight and Burnage'],
-    nearby: ['rusholme', 'stockport', 'didsbury', 'manchester-city-centre'],
+    nearby: ['gorton', 'rusholme', 'stockport', 'didsbury'],
   },
   Rusholme: {
     tagline: 'including Fallowfield, Victoria Park and the university area',
@@ -182,6 +182,33 @@ const details: Record<AreaName, Entry> = {
     postcodes: ['M13', 'M14'],
     roads: ['Wilmslow Road (the Curry Mile)', 'Oxford Road', 'Princess Road', 'Fallowfield'],
     nearby: ['manchester-city-centre', 'levenshulme', 'chorlton', 'didsbury'],
+  },
+  Gorton: {
+    tagline: 'including Abbey Hey, Belle Vue and West Gorton, close to our M18 base',
+    intro:
+      'Gorton is our home patch, so we know its roads well. Hyde Road brings buses, lorries and busy junctions, while the side streets around Abbey Hey and Debdale Park are ideal for first lessons and manoeuvres.',
+    focus: ['Busy A57 Hyde Road junctions', 'Quiet side streets for first lessons', 'Roundabouts and dual carriageways towards the M60'],
+    postcodes: ['M18', 'M12'],
+    roads: ['A57 Hyde Road', 'Mount Road', 'Belle Vue', 'Debdale Park', 'Abbey Hey'],
+    nearby: ['openshaw', 'denton', 'levenshulme', 'manchester-city-centre'],
+  },
+  Openshaw: {
+    tagline: 'and nearby Clayton, Beswick and the Etihad Campus',
+    intro:
+      'Openshaw sits on Ashton Old Road, a busy route into the city with buses, shops and plenty of junctions. It is a short drive from our M18 base, so pick-ups are quick and lessons can easily take in the roads around the Etihad Campus.',
+    focus: ['Busy main roads into the city centre', 'Bus lanes and box junctions', 'Event-day traffic around the Etihad Campus'],
+    postcodes: ['M11'],
+    roads: ['A635 Ashton Old Road', 'Pottery Lane', 'Etihad Campus', 'Clayton and Beswick'],
+    nearby: ['gorton', 'manchester-city-centre', 'denton', 'tameside'],
+  },
+  Denton: {
+    tagline: 'including Crown Point, Haughton Green and Dane Bank',
+    intro:
+      'Denton is where the M60 and M67 meet, so it is a great place to build up to faster roads. We start on quieter residential streets, then move on to Crown Point and the busy roads towards Hyde and Manchester.',
+    focus: ['Building up to the M60 and M67', 'Busy junctions around Crown Point', 'Residential streets for first lessons'],
+    postcodes: ['M34'],
+    roads: ['A57 Manchester Road and Hyde Road', 'Crown Point', 'M60 and M67 at Denton Island', 'Haughton Green'],
+    nearby: ['gorton', 'tameside', 'stockport', 'openshaw'],
   },
 };
 

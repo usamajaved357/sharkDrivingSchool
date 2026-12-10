@@ -25,13 +25,13 @@ export function initCoverageForms(): void {
       try {
         const { covered } = await checkCoverage(postcode);
         if (covered) {
-          location.href = `/book?postcode=${encodeURIComponent(postcode)}`;
+          location.href = `/book/?postcode=${encodeURIComponent(postcode)}`;
         } else {
           show("We don't cover that postcode yet — call us and we'll see what we can do.");
         }
       } catch {
         // API down: don't block the learner, just continue to booking.
-        location.href = `/book?postcode=${encodeURIComponent(postcode)}`;
+        location.href = `/book/?postcode=${encodeURIComponent(postcode)}`;
       }
     });
   });

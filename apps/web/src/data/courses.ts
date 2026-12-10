@@ -49,7 +49,7 @@ export const courseTiles: CourseTile[] = [
     title: 'Mock tests & test-route practice',
     text: 'Real exam conditions on local test-centre routes, with a written debrief after every mock.',
     cta: 'See mock test prices',
-    href: '/prices#extras',
+    href: '/prices/#extras',
     variant: 'wide-paper',
     icon: 'checklist',
   },

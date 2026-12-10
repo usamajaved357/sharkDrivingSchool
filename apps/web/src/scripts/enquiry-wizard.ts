@@ -32,7 +32,7 @@ export function initEnquiryWizard(form: HTMLFormElement): void {
   const checked = (name: string) => q<HTMLInputElement>(`input[name="${name}"]:checked`);
   const setText = (key: string, text: string) => document.querySelectorAll(`[data-summary="${key}"]`).forEach((el) => (el.textContent = text));
 
-  // ---------- prefill (/book?transmission=automatic&lesson=intensive&postcode=M14) ----------
+  // ---------- prefill (/book/?transmission=automatic&lesson=intensive&postcode=M14) ----------
   const params = new URLSearchParams(location.search);
   const t = params.get('transmission');
   if (t && (TRANSMISSIONS as readonly string[]).includes(t)) q<HTMLInputElement>(`input[name="transmission"][value="${t}"]`)!.checked = true;

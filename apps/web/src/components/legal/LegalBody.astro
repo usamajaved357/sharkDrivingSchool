@@ -49,7 +49,7 @@ const others = legalDocs.filter((d) => d.slug !== doc.slug);
           <div class="lg__other-links">
             {
               others.map((d) => (
-                <a class="chip lg__chip" href={`/${d.slug}`}>
+                <a class="chip lg__chip" href={`/${d.slug}/`}>
                   {d.title}
                   <Icon name="arrow-right" size={16} strokeWidth={2.4} />
                 </a>

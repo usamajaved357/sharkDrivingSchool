@@ -44,7 +44,7 @@ function offers() {
             minPrice: Math.min(low, high),
             maxPrice: Math.max(low, high),
           },
-          url: abs(`/prices#${cat.id}`),
+          url: abs(`/prices/#${cat.id}`),
         },
       ];
     }),

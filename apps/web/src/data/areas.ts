@@ -18,6 +18,9 @@ export const areas = [
   'Altrincham',
   'Levenshulme',
   'Rusholme',
+  'Gorton',
+  'Openshaw',
+  'Denton',
 ] as const;
 
 /** Quick benefits shown above the area chips. */

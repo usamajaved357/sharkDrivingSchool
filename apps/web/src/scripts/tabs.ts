@@ -1,5 +1,5 @@
 /**
- * Accessible tabs with arrow-key support and URL-hash deep links (/prices#intensive).
+ * Accessible tabs with arrow-key support and URL-hash deep links (/prices/#intensive).
  * Markup: [data-tabs] containing [role=tab][data-tab="id"] and [role=tabpanel][data-panel="id"].
  */
 export function initTabs(): void {

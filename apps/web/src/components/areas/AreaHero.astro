@@ -23,7 +23,7 @@ interface Props {
   /** "Book" button link (query params preselect the booking wizard). */
   bookHref?: string;
 }
-const { crumbs, title, highlight, lead, watermark, bookHref = '/book' } = Astro.props;
+const { crumbs, title, highlight, lead, watermark, bookHref = '/book/' } = Astro.props;
 
 const facts: { icon: IconName; text: string }[] = Astro.props.facts ?? [
   { icon: 'gauge', text: `From ${fromHourly()}/hr` },

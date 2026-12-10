@@ -59,7 +59,7 @@ export const lessonPages: LessonPage[] = [
     note: 'If you pass in an automatic, your licence covers automatic cars only. Pass in a manual to drive both.',
     prices: [{ category: 'payg' }, { category: 'blocks' }],
     gearbox: 'automatic',
-    bookHref: '/book?transmission=automatic',
+    bookHref: '/book/?transmission=automatic',
     faqs: [
       {
         q: 'Is it quicker to learn in an automatic?',
@@ -104,7 +104,7 @@ export const lessonPages: LessonPage[] = [
     ],
     prices: [{ category: 'payg' }, { category: 'blocks' }],
     gearbox: 'manual',
-    bookHref: '/book?transmission=manual',
+    bookHref: '/book/?transmission=manual',
     faqs: [
       {
         q: 'Is a manual harder to learn?',
@@ -148,7 +148,7 @@ export const lessonPages: LessonPage[] = [
       'Free pick-up from home, work or college',
     ],
     prices: [{ category: 'intensive' }],
-    bookHref: '/book?lesson=intensive',
+    bookHref: '/book/?lesson=intensive',
     faqs: [
       {
         q: 'Do I need to pass my theory test first?',
@@ -192,7 +192,7 @@ export const lessonPages: LessonPage[] = [
       'Pass Plus certificate when you finish',
     ],
     prices: [{ category: 'extras', names: ['Pass Plus'] }],
-    bookHref: '/book?lesson=pass-plus',
+    bookHref: '/book/?lesson=pass-plus',
     faqs: [
       {
         q: 'When can I take Pass Plus?',
@@ -232,7 +232,7 @@ export const lessonPages: LessonPage[] = [
       'Motorways, parking and roundabouts',
     ],
     prices: [{ category: 'extras', names: ['Refresher lesson', '6-hour refresher course', '10-hour refresher course'] }],
-    bookHref: '/book',
+    bookHref: '/book/',
     faqs: [
       {
         q: 'Do I need a full licence for refresher lessons?',

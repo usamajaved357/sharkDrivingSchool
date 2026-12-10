@@ -68,7 +68,7 @@ export interface NavLink {
 
 export const mainNav: NavLink[] = [
   { label: 'Courses', href: '/#courses' },
-  { label: 'Prices', href: '/prices' },
+  { label: 'Prices', href: '/prices/' },
   { label: 'Areas', href: '/#areas' },
   { label: 'Reviews', href: '/#reviews' },
   { label: 'Instructors', href: '/#careers' },
@@ -93,7 +93,7 @@ export const footerNav: { title: string; links: NavLink[] }[] = [
       { label: 'Areas we cover', href: '/driving-lessons/' },
       { label: 'Become an instructor', href: '/#careers' },
       { label: 'FAQ', href: '/#faq' },
-      { label: 'Book a lesson', href: '/book' },
+      { label: 'Book a lesson', href: '/book/' },
     ],
   },
 ];
